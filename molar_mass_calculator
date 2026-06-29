@@ -1,0 +1,12 @@
+import periodic_element_dictionary
+periodic_element_dict = periodic_element_dictionary.periodic_element_dict
+
+def periodic_element(element):
+    if element in periodic_element_dict:
+        return periodic_element_dict[element][1]
+    else:
+        raise ValueError("Element not found in dictionary")
+
+molecule = periodic_element("H")
+
+print(f"{molecule} g/mol")
