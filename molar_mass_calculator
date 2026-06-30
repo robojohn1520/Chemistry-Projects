@@ -1,12 +1,27 @@
 import periodic_element_dictionary
 periodic_element_dict = periodic_element_dictionary.periodic_element_dict
+# Imports the periodic_element_dictionary module and shortens it, allowing for easier 
+# access to the periodic_element_dict variable.
 
-def periodic_element(element):
-    if element in periodic_element_dict:
-        return periodic_element_dict[element][1]
-    else:
-        raise ValueError("Element not found in dictionary")
 
-molecule = periodic_element("H")
+molecule = periodic_element_dict
+# I shrortened it to allow for more readable code and to avoid confusion 
+# with the periodic_element_dict variable.
 
-print(f"{molecule} g/mol")
+
+def calculate_molar_mass(molecule):
+    total_mass = 0 # Gives a base value to be added to as the function iterates through the molecule dictionary.
+    for element, count in molecule.items(): # Very useful tool .items() and it scours the dictionary I made for the inputted molecule with the element and then the count of that element.
+        if element in periodic_element_dict: # If the element is in the dictionary, it will add the right value onto the left value.
+            total_mass += periodic_element_dict[element][1] * count
+        else: # If the element is not in the dictionary, it will let the user know that the input was wrong.
+            raise ValueError(f"Element '{element}' not found in periodic table.")
+    print(f"Molar mass of the molecule is: {total_mass} g/mol")
+    return total_mass # Returns the base value after every iteration of the loop.
+
+
+calculate_molar_mass({"H": 2, "S": 1, "O": 4}) # Curly brackets are used since it is classified as the total_mass variable and the format is the key and then the value separated by a colon.
+# This code uses H2SO4 as an example to calculate the total molar mass of the molecule (98.08 g/mol).
+
+# Sources
+# mimo.org for the introduction of .items() and the use of dictionaries in Python.
